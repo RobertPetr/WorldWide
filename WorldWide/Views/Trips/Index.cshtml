@@ -1,0 +1,29 @@
+﻿@model IEnumerable<WorldWide.Models.Trip>
+
+@{
+    ViewData["Title"] = "Călătoriile mele";
+}
+
+<h1>Călătoriile mele</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>Titlu</th>
+            <th>Descriere</th>
+            <th>Data începerii</th>
+            <th>Data încheierii</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var trip in Model)
+        {
+            <tr>
+                <td>@trip.Title</td>
+                <td>@trip.Description</td>
+                <td>@trip.StartDate.ToShortDateString()</td>
+                <td>@trip.EndDate.ToShortDateString()</td>
+            </tr>
+        }
+    </tbody>
+</table>

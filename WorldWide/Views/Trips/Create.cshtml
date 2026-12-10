@@ -4,9 +4,14 @@
     ViewData["Title"] = "Creează o călătorie";
 }
 
-<h1>Creează o călătorie</h1>
+<div class="card border-success">
+    <div class="card-header bg-dark text-white">
+        <h1 class="h3 mb-0">Creează o călătorie</h1>
+    </div>
 
-<form asp-action="Create" method="post">
+    <div class="card-body">
+        <div class="mt-4">
+           <form asp-action="Create" method="post">
     <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="mb-3">
@@ -36,6 +41,11 @@
     <button type="submit" class="btn btn-primary">Salvează</button>
     <a asp-action="Index" class="btn btn-secondary">Înapoi la călătorii</a>
 </form>
+        </div>
+    </div>
+</div>
+
+
 
 @section Scripts {
     @{

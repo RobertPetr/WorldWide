@@ -1,0 +1,29 @@
+﻿<div class="card border-danger">
+    <div class="card-header bg-danger text-white">
+        <h1 class="h3 mb-2">Șterge călătoria</h1>
+        <p class="mb-0">Sigur vrei să ștergi această călătorie?</p>
+    </div>
+
+    <div class="card-body">
+        <div class="mt-4">
+            <dl class="row">
+                <dt class="col-sm-3">Titlu</dt>
+                <dd class="col-sm-9">@Model.Title</dd>
+
+                <dt class="col-sm-3">Descriere</dt>
+                <dd class="col-sm-9">@Model.Description</dd>
+
+                <dt class="col-sm-3">Data începerii</dt>
+                <dd class="col-sm-9">@Model.StartDate.ToShortDateString()</dd>
+
+                <dt class="col-sm-3">Data încheierii</dt>
+                <dd class="col-sm-9">@Model.EndDate.ToShortDateString()</dd>
+            </dl>
+        </div>
+
+        <form asp-action="Delete" asp-route-id="@Model.TripId" method="post">
+            <button type="submit" class="btn btn-danger">Șterge definitiv</button>
+            <a asp-action="Index" class="btn btn-secondary">Mă mai gândesc</a>
+        </form>
+    </div>
+</div>

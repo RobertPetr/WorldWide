@@ -4,3 +4,4 @@
 *.user
 *.db-shm
 *.db-wal
+**/Properties/serviceDependencies*.json

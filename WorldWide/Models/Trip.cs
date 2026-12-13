@@ -1,6 +1,4 @@
 ﻿using System.ComponentModel.DataAnnotations;
-using Microsoft.AspNetCore.Identity;
-using WorldWide.Models;
 
 namespace WorldWide.Models;
 
@@ -27,8 +25,7 @@ public class Trip
 
     public string? ShareToken { get; set; }
 
-    [Required]
-    public string OwnerId { get; set; } = string.Empty;
+    public string? OwnerId { get; set; }
 
-    public IdentityUser? Owner { get; set; }
+    public virtual ApplicationUser? Owner { get; set; }
 }

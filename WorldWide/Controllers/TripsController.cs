@@ -10,10 +10,10 @@ namespace WorldWide.Controllers;
 [Authorize]
 public class TripsController : Controller
 {
-    private readonly UserManager<IdentityUser> _userManager;
+    private readonly UserManager<ApplicationUser> _userManager;
     private readonly ApplicationDbContext _context;
 
-    public TripsController(ApplicationDbContext context, UserManager<IdentityUser> userManager)
+    public TripsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
     {
         _context = context;
         _userManager = userManager;
@@ -52,7 +52,6 @@ public class TripsController : Controller
 
         trip.OwnerId = userId;
 
-        ModelState.Remove(nameof(Trip.OwnerId));
 
         if (trip.EndDate < trip.StartDate)
         {
@@ -122,9 +121,6 @@ public class TripsController : Controller
         trip.StartDate = formTrip.StartDate;
         trip.EndDate = formTrip.EndDate;
 
-        trip.OwnerId = userId;
-
-        ModelState.Remove(nameof(Trip.OwnerId));
 
 
         if (trip.EndDate < trip.StartDate)

@@ -10,28 +10,34 @@ namespace WorldWide.Controllers;
 [Authorize]
 public class TripsController : Controller
 {
+
     private readonly UserManager<ApplicationUser> _userManager;
     private readonly ApplicationDbContext _context;
 
-    public TripsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager)
+    private readonly RoleManager<IdentityRole> _roleManager;
+
+    public TripsController(ApplicationDbContext context, UserManager<ApplicationUser> userManager, RoleManager<IdentityRole> roleManager)
     {
         _context = context;
         _userManager = userManager;
+        _roleManager = roleManager;
     }
 
+    [Authorize(Roles = "User,Admin")]
     public async Task<IActionResult> Index()
     {
         var userId = _userManager.GetUserId(User);
 
-        var trips = await _context.Trips
-            .Where(trip => trip.OwnerId == userId)
-            .ToListAsync();
+        var trips = User.IsInRole("Admin")
+            ? await _context.Trips.ToListAsync()
+            : await _context.Trips.Where(trip => trip.OwnerId == userId).ToListAsync();
 
         return View(trips);
     }
 
     // GET: /Trips/Create
     [HttpGet]
+    [Authorize(Roles = "User,Admin")]
     public IActionResult Create()
     {
         return View();
@@ -40,6 +46,7 @@ public class TripsController : Controller
     // POST: /Trips/Create
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "User,Admin")]
     public async Task<IActionResult> Create(
         [Bind("Title,Description,StartDate,EndDate")] Trip trip)
     {
@@ -73,6 +80,7 @@ public class TripsController : Controller
 
     // GET: /Trips/Edit
     [HttpGet]
+    [Authorize(Roles = "User,Admin")]
     public async Task<IActionResult> Edit(int? id)
     {
         if (id == null)
@@ -83,11 +91,16 @@ public class TripsController : Controller
         var userId = _userManager.GetUserId(User);
 
         var trip = await _context.Trips
-            .FirstOrDefaultAsync(t => t.TripId == id && t.OwnerId == userId);
+            .FirstOrDefaultAsync(t => t.TripId == id);
 
         if (trip == null)
         {
             return NotFound();
+        }
+
+        if (trip.OwnerId != userId && !User.IsInRole("Admin"))
+        {
+            return Forbid();
         }
 
         return View(trip);
@@ -96,6 +109,7 @@ public class TripsController : Controller
     // POST: /Trips/Edit/
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "User,Admin")]
     public async Task<IActionResult> Edit(
         int id,
         [Bind("Title,Description,StartDate,EndDate")] Trip formTrip)
@@ -108,12 +122,17 @@ public class TripsController : Controller
         }
 
         var trip = await _context.Trips
-            .Where(t => t.TripId == id && t.OwnerId == userId)
+            .Where(t => t.TripId == id)
             .FirstOrDefaultAsync();
 
         if (trip is null)
         {
             return NotFound();
+        }
+
+        if (trip.OwnerId != userId && !User.IsInRole("Admin"))
+        {
+            return Forbid();
         }
 
         trip.Title = formTrip.Title;
@@ -142,6 +161,7 @@ public class TripsController : Controller
 
     // GET: /Trips/Delete
     [HttpGet]
+    [Authorize(Roles = "User,Admin")]
     public async Task<IActionResult> Delete(int? id)
     {
         if (id == null)
@@ -157,11 +177,16 @@ public class TripsController : Controller
         }
 
         var trip = await _context.Trips
-            .FirstOrDefaultAsync(t => t.TripId == id && t.OwnerId == userId);
+            .FirstOrDefaultAsync(t => t.TripId == id);
 
         if (trip == null)
         {
             return NotFound();
+        }
+
+        if (trip.OwnerId != userId && !User.IsInRole("Admin"))
+        {
+            return Forbid();
         }
 
         return View(trip);
@@ -171,6 +196,7 @@ public class TripsController : Controller
 
     [HttpPost]
     [ValidateAntiForgeryToken]
+    [Authorize(Roles = "User,Admin")]
     public async Task<IActionResult> Delete(
         int id)
     {
@@ -182,7 +208,7 @@ public class TripsController : Controller
         }
 
         var trip = await _context.Trips
-            .Where(t => t.TripId == id && t.OwnerId == userId)
+            .Where(t => t.TripId == id)
             .FirstOrDefaultAsync();
 
         if (trip is null)
@@ -190,7 +216,10 @@ public class TripsController : Controller
             return NotFound();
         }
 
-
+        if (trip.OwnerId != userId && !User.IsInRole("Admin"))
+        {
+            return Forbid();
+        }
 
         _context.Trips.Remove(trip);
         await _context.SaveChangesAsync();

@@ -1,8 +1,11 @@
 @page
 @model IndexModel
 @{
-    ViewData["Title"] = "Profile";
+
     ViewData["ActivePage"] = ManageNavPages.Index;
+    ViewData["Title"] = string.IsNullOrWhiteSpace(Model.Input?.DisplayName)
+        ? "Profile"
+        : "Profile of " + Model.Input.DisplayName;
 }
 
 <h3>@ViewData["Title"]</h3>
@@ -19,6 +22,17 @@
                 <input asp-for="Input.PhoneNumber" class="form-control" placeholder="Please enter your phone number."/>
                 <label asp-for="Input.PhoneNumber" class="form-label"></label>
                 <span asp-validation-for="Input.PhoneNumber" class="text-danger"></span>
+            </div>
+            <div class="form-floating mb-3">
+                <input asp-for="Input.DisplayName" class="form-control" placeholder="Nume afișat" />
+                <label asp-for="Input.DisplayName" class="form-label"></label>
+                <span asp-validation-for="Input.DisplayName" class="text-danger"></span>
+            </div>
+
+            <div class="form-floating mb-3">
+                <textarea asp-for="Input.Bio" class="form-control" placeholder="Biografie" style="height: 110px"></textarea>
+                <label asp-for="Input.Bio" class="form-label"></label>
+                <span asp-validation-for="Input.Bio" class="text-danger"></span>
             </div>
             <button id="update-profile-button" type="submit" class="w-100 btn btn-lg btn-primary">Save</button>
         </form>

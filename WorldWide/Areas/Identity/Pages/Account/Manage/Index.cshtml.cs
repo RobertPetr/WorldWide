@@ -57,8 +57,16 @@ public class IndexModel : PageModel
         ///     directly from your code. This API may change or be removed in future releases.
         /// </summary>
         [Phone]
-        [Display(Name = "Phone number")]
+        [Display(Name = "Număr de telefon")]
         public string? PhoneNumber { get; set; }
+
+        [StringLength(100)]
+        [Display(Name = "Nume afișat")]
+        public string? DisplayName { get; set; }
+
+        [StringLength(500)]
+        [Display(Name = "Biografie")]
+        public string? Bio { get; set; }
     }
 
     private async Task LoadAsync(ApplicationUser user)
@@ -70,7 +78,9 @@ public class IndexModel : PageModel
 
         Input = new InputModel
         {
-            PhoneNumber = phoneNumber
+            PhoneNumber = phoneNumber,
+            DisplayName = user.DisplayName,
+            Bio = user.Bio
         };
     }
 
@@ -109,6 +119,30 @@ public class IndexModel : PageModel
                 StatusMessage = "Unexpected error when trying to set phone number.";
                 return RedirectToPage();
             }
+        }
+
+        var profileChanged = false;
+        if (Input.DisplayName != user.DisplayName)
+        {
+            user.DisplayName = Input.DisplayName;
+            profileChanged = true;
+        }
+
+        if (Input.Bio != user.Bio)
+        {
+            user.Bio = Input.Bio;
+            profileChanged = true;
+        }
+
+        if (profileChanged)
+        {
+            var updateResult = await _userManager.UpdateAsync(user);
+            if (!updateResult.Succeeded)
+            {
+                StatusMessage = "Unexpected error when trying to update profile.";
+                return RedirectToPage();
+            }
+
         }
 
         await _signInManager.RefreshSignInAsync(user);

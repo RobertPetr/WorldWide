@@ -28,4 +28,6 @@ public class Trip
     public string? OwnerId { get; set; }
 
     public virtual ApplicationUser? Owner { get; set; }
+
+    public virtual ICollection<ItineraryDay> ItineraryDays { get; set; } = new List<ItineraryDay>();
 }

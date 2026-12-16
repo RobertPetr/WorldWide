@@ -1,0 +1,45 @@
+﻿@model IEnumerable<WorldWide.Models.Trip>
+
+@{
+    ViewData["Title"] = "Călătoriile mele";
+}
+
+<h1>Călătoriile mele</h1>
+
+<table class="table">
+    <thead>
+        <tr>
+            <th>@Html.DisplayNameFor(model => model.Title)</th>
+            <th>@Html.DisplayNameFor(model => model.Description)</th>
+            <th>@Html.DisplayNameFor(model => model.StartDate)</th>
+            <th>@Html.DisplayNameFor(model => model.EndDate)</th>
+            <th>Acțiuni</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var trip in Model)
+        {
+            <tr>
+                <td>@trip.Title</td>
+                <td>@trip.Description</td>
+                <td>@trip.StartDate.ToShortDateString()</td>
+                <td>@trip.EndDate.ToShortDateString()</td>
+                <td>
+                    <div class="d-flex gap-2">
+                        <a asp-action="Edit"
+                           asp-route-id="@trip.TripId"
+                           class="btn btn-outline-success">
+                            Editează
+                        </a>
+
+                        <a asp-action="Delete"
+                           asp-route-id="@trip.TripId"
+                           class="btn btn-danger">
+                            Șterge
+                        </a>
+                    </div>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

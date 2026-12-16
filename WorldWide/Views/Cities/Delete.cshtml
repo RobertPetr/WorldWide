@@ -1,19 +1,44 @@
-@page
-@model WorldWide.Views.Cities.Delete
-
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
 @{
-    Layout = null;
+    ViewData["Title"] = "Ștergerea țării";
+    var city = ViewBag.city;
+    var country = ViewBag.country;
 }
 
-<!DOCTYPE html>
+<h1>Ștergerea țării</h1>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
+<hr />
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<div class="alert alert-warning">
+    Ești sigur că dorești să scoți țara?
 </div>
-</body>
-</html>
+
+<div class="card p-3 mb-3">
+    <h4>@city.CityName</h4>
+
+    <p>
+        <strong>Populație:</strong> @city.CityPopulation
+        <strong>Oraș:</strong> @country.CountryName
+    </p>
+</div>
+
+<form asp-action="DeleteConfirmed"
+      asp-route-id="@city.Id"
+      method="post">
+
+    <button type="submit" class="btn btn-danger">
+        Da
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Nu
+    </a>
+
+</form>

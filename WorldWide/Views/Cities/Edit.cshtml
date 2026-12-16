@@ -1,19 +1,55 @@
-@page
-@model WorldWide.Views.Cities.Edit
+@model WorldWide.Models.City
 
-@{
-    Layout = null;
-}
+<h1>Editare Oraș</h1>
 
-<!DOCTYPE html>
+<hr />
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="CityName" class="form-label"></label>
+                <input asp-for="CityName" class="form-control" />
+                <span asp-validation-for="CityName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="CityPopulation" class="form-label"></label>
+                <input asp-for="CityPopulation" class="form-control" />
+                <span asp-validation-for="CityPopulation"
+                      class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="CountryId">Country</label>
+
+                <select asp-for="CountryId"
+                        asp-items="ViewBag.Countries"
+                        class="form-select">
+                    <option value="">-- Alege o țară --</option>
+                </select>
+
+                <span asp-validation-for="CountryId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Salvare
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Anulare
+            </a>
+
+        </form>
+
+    </div>
 </div>
-</body>
-</html>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

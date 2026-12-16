@@ -3,23 +3,25 @@
 <h1>Adăugare destinație</h1>
 
 <form asp-action="Create" method="post">
+        
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
 
     <div class="mb-3">
         <label asp-for="PlaceName"></label>
-        <input asp-for="PlaceName" class="form-control" />
+        <input asp-for="PlaceName" class="form-control"/>
         <span asp-validation-for="PlaceName" class="text-danger"></span>
     </div>
-    
+
     <div class="mb-3">
         <label asp-for="PlaceDescription"></label>
-        <input asp-for="PlaceDescription" class="form-control" />
+        <input asp-for="PlaceDescription" class="form-control"/>
         <span asp-validation-for="PlaceDescription" class="text-danger"></span>
     </div>
-    
+
     <div class="mb-3">
-        <label asp-for="PlaceDescription"></label>
-        <input asp-for="PlaceDescription" class="form-control" />
-        <span asp-validation-for="PlaceDescription" class="text-danger"></span>
+        <label asp-for="PlaceLocation"></label>
+        <input asp-for="PlaceLocation" class="form-control"/>
+        <span asp-validation-for="PlaceLocation" class="text-danger"></span>
     </div>
 
     <div class="mb-3">
@@ -35,4 +37,9 @@
     </div>
 
     <button type="submit" class="btn btn-primary">Adaugă</button>
+    <a asp-action="Index" class="btn btn-secondary">Înapoi la lista de destinații</a>
 </form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,8 +1,18 @@
+using System.ComponentModel.DataAnnotations;
+
 namespace WorldWide.Models;
 
-public class Tara
+public class Country
 {
-    public int TaraId { get; set; }
-    public string TaraName { get; set; } = string.Empty;
-    public string TaraDescription { get; set; } = string.Empty;
+    public int Id { get; set; }
+    
+    [Required]
+    [StringLength(64)]
+    public string CountryName { get; set; } = string.Empty;
+    
+    [Required]
+    [StringLength(64)]
+    public string CountryLanguage { get; set; } = string.Empty;
+    
+    public ICollection<City> Cities { get; set; } = new List<City>();
 }

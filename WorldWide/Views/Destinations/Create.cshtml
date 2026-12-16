@@ -1,0 +1,38 @@
+@model WorldWide.Models.Place
+
+<h1>Adăugare destinație</h1>
+
+<form asp-action="Create" method="post">
+
+    <div class="mb-3">
+        <label asp-for="PlaceName"></label>
+        <input asp-for="PlaceName" class="form-control" />
+        <span asp-validation-for="PlaceName" class="text-danger"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label asp-for="PlaceDescription"></label>
+        <input asp-for="PlaceDescription" class="form-control" />
+        <span asp-validation-for="PlaceDescription" class="text-danger"></span>
+    </div>
+    
+    <div class="mb-3">
+        <label asp-for="PlaceDescription"></label>
+        <input asp-for="PlaceDescription" class="form-control" />
+        <span asp-validation-for="PlaceDescription" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CityId">Oraș</label>
+
+        <select asp-for="CityId"
+                asp-items="ViewBag.Cities"
+                class="form-select">
+            <option value="">-- Alege un oraș --</option>
+        </select>
+
+        <span asp-validation-for="CityId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Adaugă</button>
+</form>

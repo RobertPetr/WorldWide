@@ -1,0 +1,62 @@
+@model WorldWide.Models.Place
+
+<h1>Editare Destinație</h1>
+
+<hr />
+
+<div class="row">
+    <div class="col-md-6">
+
+        <form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+
+            <input type="hidden" asp-for="Id" />
+
+            <div class="form-group mb-3">
+                <label asp-for="PlaceName" class="form-label"></label>
+                <input asp-for="PlaceName" class="form-control" />
+                <span asp-validation-for="PlaceName"
+                      class="text-danger"></span>
+            </div>
+
+            <div class="form-group mb-3">
+                <label asp-for="PlaceDescription" class="form-label"></label>
+                <input asp-for="PlaceDescription" class="form-control" />
+                <span asp-validation-for="PlaceDescription"
+                      class="text-danger"></span>
+            </div>
+            
+            <div class="form-group mb-3">
+                <label asp-for="PlaceLocation" class="form-label"></label>
+                <input asp-for="PlaceLocation" class="form-control" />
+                <span asp-validation-for="PlaceLocation"
+                      class="text-danger"></span>
+            </div>
+            
+            <div class="mb-3">
+                <label asp-for="CityId">Oraș</label>
+
+                <select asp-for="CityId"
+                        asp-items="ViewBag.Cities"
+                        class="form-select">
+                    <option value="">-- Alege un oraș --</option>
+                </select>
+
+                <span asp-validation-for="CityId" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary">
+                Salvare
+            </button>
+
+            <a asp-action="Index" class="btn btn-secondary">
+                Anulare
+            </a>
+
+        </form>
+
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,48 @@
+@using Microsoft.EntityFrameworkCore.Metadata.Internal
+@{
+    ViewData["Title"] = "Ștergerea țării";
+    var place = ViewBag.place;
+    var city = ViewBag.city;
+    var country = ViewBag.country;
+}
+
+<h1>Ștergerea destinației</h1>
+
+<hr />
+
+@if (ViewBag.Error != null)
+{
+    <div class="alert alert-danger">
+        @ViewBag.Error
+    </div>
+}
+
+<div class="alert alert-warning">
+    Ești sigur că dorești să scoți destinația?
+</div>
+
+<div class="card p-3 mb-3">
+    <h4>@place.PlaceName</h4>
+
+    <p>
+        <strong>Descriere: </strong> @place.PlaceDescription
+        <strong>Locație: </strong> @place.PlaceLocation
+        <strong>Oraș: </strong> @city.CityName
+        <strong>Țară: </strong> @country.CountryName
+        <strong>Limba vorbită: </strong> @country.CountryLanguage
+    </p>
+</div>
+
+<form asp-action="DeleteConfirmed"
+      asp-route-id="@city.Id"
+      method="post">
+
+    <button type="submit" class="btn btn-danger">
+        Da
+    </button>
+
+    <a asp-action="Index" class="btn btn-secondary">
+        Nu
+    </a>
+
+</form>

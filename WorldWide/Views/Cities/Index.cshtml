@@ -1,19 +1,57 @@
-@page
-@model WorldWide.Views.Cities.Index
+@using WorldWide.Models
 
 @{
-    Layout = null;
+    ViewData["Title"] = "Lista de orașe";
 }
 
-<!DOCTYPE html>
+<h1>Orașe</h1>
 
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
-    
+<div class="mb-3">
+    <a asp-action="Create" class="btn btn-primary">
+        Mărește lista de orașe
+    </a>
 </div>
-</body>
-</html>
+
+@if (ViewBag.cities == null || ViewBag.cities.Count == 0)
+{
+    <div class="alert alert-info">
+        Lista este goală
+    </div>
+}
+else
+{
+    <table class="table table-striped table-hover">
+        <thead>
+        <tr>
+            <th>Oraș</th>
+            <th>Populație</th>
+            <th>Țara</th>
+        </tr>
+        </thead>
+
+        <tbody>
+        @foreach (City city in ViewBag.cities)
+        {
+            <tr>
+                <td>@city.CityName</td>
+                <td>@city.CityPopulation</td>
+                <td>@city.Country.CountryName</td>
+
+                <td>
+                    <a asp-action="Edit"
+                       asp-route-id="@city.Id"
+                       class="btn btn-warning btn-sm">
+                        Edit
+                    </a>
+
+                    <a asp-action="Delete"
+                       asp-route-id="@city.Id"
+                       class="btn btn-danger btn-sm">
+                        Delete
+                    </a>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

@@ -1,6 +1,6 @@
 using Microsoft.AspNetCore.Mvc.RazorPages;
 
-namespace WorldWide.Views.Places;
+namespace WorldWide.Views.Destinations;
 
 public class Index : PageModel
 {

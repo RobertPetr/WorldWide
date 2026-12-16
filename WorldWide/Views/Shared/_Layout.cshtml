@@ -23,15 +23,41 @@
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Index">Home</a>
                     </li>
-					<li class="nav-item">
-						<a class="nav-link text-dark" asp-area="" asp-controller="Trips" asp-action="Index">Călătoriile mele</a>
-					</li>
                     <li class="nav-item">
-                            <a class="nav-link text-dark" asp-area="" asp-controller="Trips" asp-action="Create">Adauga o calatorie</a>
-					</li>
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Trips" asp-action="Index">Călătoriile mele</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Trips" asp-action="Create">Adauga o calatorie</a>
+                    </li>
                     <li class="nav-item">
                         <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="Privacy">Privacy</a>
                     </li>
+                    @if (User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Countries"
+                               asp-action="Index">
+                                Countries
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Cities"
+                               asp-action="Index">
+                                Cities
+                            </a>
+                        </li>
+
+                        <li class="nav-item">
+                            <a class="nav-link text-dark"
+                               asp-controller="Destinations"
+                               asp-action="Index">
+                                Places
+                            </a>
+                        </li>
+                    }
                 </ul>
                 <partial name="_LoginPartial"/>
             </div>

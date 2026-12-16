@@ -1,19 +1,40 @@
-@page
-@model WorldWide.Views.Cities.Create
+@model WorldWide.Models.City
 
-@{
-    Layout = null;
-}
+<h1>Adăugare oraș</h1>
 
-<!DOCTYPE html>
-
-<html>
-<head>
-    <title></title>
-</head>
-<body>
-<div>
+<form asp-action="Create" method="post">
     
-</div>
-</body>
-</html>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="mb-3">
+        <label asp-for="CityName"></label>
+        <input asp-for="CityName" class="form-control"/>
+        <span asp-validation-for="CityName" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CityPopulation"></label>
+        <input asp-for="CityPopulation" type="number"
+               min="0" step="1" class="form-control"/>
+        <span asp-validation-for="CityPopulation" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="CountryId">Țara</label>
+
+        <select asp-for="CountryId"
+                asp-items="ViewBag.Countries"
+                class="form-select">
+            <option value="">-- Alege o țară --</option>
+        </select>
+
+        <span asp-validation-for="CountryId" class="text-danger"></span>
+    </div>
+
+    <button type="submit" class="btn btn-primary">Adaugă</button>
+    <a asp-action="Index" class="btn btn-secondary">Înapoi la lista de orașe</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

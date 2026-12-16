@@ -1,7 +1,9 @@
-﻿namespace WorldWide.Models
+﻿using System.ComponentModel.DataAnnotations;
+namespace WorldWide.Models
 {
     public class ItineraryDay
     {
+        [Key]
         public int DayId { get; set; }
 
         public int DayNumber { get; set; }
